@@ -12,7 +12,7 @@
 - [ ] 9. Explain
 - [ ] 10. Keep or Fix
 - [x] 11. Mutation tests (against the engine)
-- [ ] 12. App core
+- [x] 12. App core (browser storage comes with the screens)
 - [ ] 13. Proof page
 - [ ] 14. Rules and Errors pages
 - [ ] 15. App and Report pages
