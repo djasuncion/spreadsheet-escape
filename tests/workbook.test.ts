@@ -47,6 +47,23 @@ describe('extract', () => {
 });
 
 describe('engine on the dev workbook', () => {
+  it('rounds from 15 significant digits and numbers weekdays correctly', () => {
+    const formulas = [
+      'ROUND(1.005,2)', 'ROUND(1165*0.221,2)', 'ROUND(-2.5,0)', 'ROUND(1234.5,-2)', 'ROUND(0.004,2)', 'ROUND(0.005,2)',
+      'ROUNDUP(0.1*3*10,0)', 'ROUNDUP(1.001,0)', 'ROUNDUP(0.0001,2)', 'ROUNDDOWN(4.35*100,0)', 'ROUNDDOWN(-2.9,0)',
+      'ROUND(7,2)', 'WEEKDAY(46137,2)', 'WEEKDAY(46027,2)',
+    ];
+    const cells = Object.fromEntries(formulas.map((formula, i) => [`A${i + 1}`, { formula }]));
+    const engine = createEngine(
+      { sheets: [{ name: 'S', hidden: false, hiddenRows: [], cells }] },
+      { inputs: {}, outputs: {} },
+    );
+    expect(formulas.map((_, i) => engine.read(`S!A${i + 1}`))).toEqual([
+      1.01, 257.47, -3, 1200, 0, 0.01, 3, 2, 0.01, 435, -2, 7, 6, 1,
+    ]);
+    engine.dispose();
+  });
+
   it('prices every case without a workbook error or missing output', () => {
     const engine = createEngine(workbook, contract);
     const bad = cases.filter((c) => {

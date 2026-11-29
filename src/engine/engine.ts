@@ -1,6 +1,7 @@
 import { DetailedCellError, HyperFormula } from 'hyperformula';
 import { isoToSerial, parseAddress } from '../shared/cells';
 import type { Case, CellValue, Contract, Workbook } from '../shared/types';
+import { installExcelRounding } from './rounding';
 
 export type SheetEngine = {
   setInputs: (inputs: Case['inputs']) => void;
@@ -27,9 +28,10 @@ export function createEngine(workbook: Workbook, contract: Contract): SheetEngin
       return [sheet.name, rows];
     }),
   );
+  installExcelRounding();
   const hf = HyperFormula.buildFromSheets(
     sheets,
-    { licenseKey: 'gpl-v3', nullDate: { year: 1899, month: 12, day: 30 }, leapYear1900: true },
+    { licenseKey: 'gpl-v3', nullDate: { year: 1899, month: 12, day: 30 }, leapYear1900: false },
     // Excel treats bare TRUE and FALSE as values. HyperFormula needs them defined.
     [
       { name: 'TRUE', expression: '=TRUE()' },

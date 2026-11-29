@@ -5,13 +5,13 @@
 - [ ] 2. Holdout (on hold until the owner answers)
 - [x] 3. Dev workbook (not yet opened in Excel)
 - [ ] 4. Excel answers (blocked: Excel automation denied)
-- [ ] 5. Engine
+- [ ] 5. Engine (built; the match with Excel is not checked)
 - [x] 6. Extract
-- [ ] 7. Rules
+- [x] 7. Rules
 - [ ] 8. Score
 - [ ] 9. Explain
 - [ ] 10. Keep or Fix
-- [ ] 11. Mutation tests
+- [x] 11. Mutation tests (against the engine)
 - [ ] 12. App core
 - [ ] 13. Proof page
 - [ ] 14. Rules and Errors pages
