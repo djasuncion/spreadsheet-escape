@@ -1,0 +1,257 @@
+{
+ "rules": [
+  {
+   "id": "R1",
+   "keyCells": [
+    "Quote!H3"
+   ],
+   "description": "Quillon Paper is billed on actual weight, never dimensional weight."
+  },
+  {
+   "id": "R2",
+   "keyCells": [
+    "Quote!H3",
+    "Settings!B20"
+   ],
+   "description": "Dimensional weight applies only when the cube is above 130,000 cubic inches."
+  },
+  {
+   "id": "R3",
+   "keyCells": [
+    "Quote!E10",
+    "Quote!E9"
+   ],
+   "description": "The shipment is charged as the next weight break when that is cheaper."
+  },
+  {
+   "id": "R4",
+   "keyCells": [
+    "Quote!H4"
+   ],
+   "description": "Residential deliveries into zone 5 have a minimum charge 15 higher."
+  },
+  {
+   "id": "R5",
+   "keyCells": [
+    "Quote!E13"
+   ],
+   "description": "Zone 1 pays half the fuel surcharge."
+  },
+  {
+   "id": "R6",
+   "keyCells": [
+    "Quote!E14"
+   ],
+   "description": "Liftgate is free at 5,000 lb billable or more."
+  },
+  {
+   "id": "R7",
+   "keyCells": [
+    "Quote!E16"
+   ],
+   "description": "Pallet handling is charged for each pallet over four."
+  },
+  {
+   "id": "R8",
+   "keyCells": [
+    "Quote!E17"
+   ],
+   "description": "Declared value above 5,000 costs 0.6 percent of the excess."
+  },
+  {
+   "id": "R9",
+   "keyCells": [
+    "Quote!E19"
+   ],
+   "description": "Weekend ship dates get no discount."
+  },
+  {
+   "id": "R10",
+   "keyCells": [
+    "Quote!E19"
+   ],
+   "description": "The FLAT12 deal gives 12 percent unless the tier discount is higher."
+  }
+ ],
+ "errors": [
+  {
+   "id": "E1",
+   "type": "range-too-short",
+   "keyCells": [
+    "Quote!E12"
+   ],
+   "description": "The fuel lookup stops before the last date row, so the newest rate is never used.",
+   "fix": [
+    {
+     "cell": "Quote!E12",
+     "formula": "VLOOKUP(B6,Settings!$A$3:$B$9,2,TRUE)"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E2",
+   "type": "hardcoded-over-formula",
+   "keyCells": [
+    "Rates!E4"
+   ],
+   "description": "One zone 2 rate was typed over its formula.",
+   "fix": [
+    {
+     "cell": "Rates!E4",
+     "formula": "ROUND(D4*0.9,2)"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E3",
+   "type": "wrong-reference",
+   "keyCells": [
+    "Quote!E15"
+   ],
+   "description": "The residential fee points at the liftgate fee.",
+   "fix": [
+    {
+     "cell": "Quote!E15",
+     "formula": "IF(B13,Settings!$B$14,0)"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E4",
+   "type": "number-as-text",
+   "keyCells": [
+    "Rates!G6"
+   ],
+   "description": "The zone 4 minimum is stored as text, so MAX ignores it.",
+   "fix": [
+    {
+     "cell": "Rates!G6",
+     "value": 140
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E5",
+   "type": "duplicate-key",
+   "keyCells": [
+    "Customers!A3",
+    "Customers!B3",
+    "Customers!A4"
+   ],
+   "description": "A hidden old Beacon Tools row is found first and gives the old tier.",
+   "fix": [
+    {
+     "cell": "Customers!A3"
+    },
+    {
+     "cell": "Customers!B3"
+    },
+    {
+     "cell": "Customers!C3"
+    },
+    {
+     "cell": "Customers!D3"
+    },
+    {
+     "cell": "Customers!E3"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E6",
+   "type": "wrong-boundary",
+   "keyCells": [
+    "Quote!E6"
+   ],
+   "description": "A shipment exactly on a weight break gets the lower break.",
+   "fix": [
+    {
+     "cell": "Quote!E6",
+     "formula": "MATCH(H3,Rates!$B$2:$F$2,1)"
+    }
+   ],
+   "affectsOutput": false
+  },
+  {
+   "id": "E7",
+   "type": "stale-value",
+   "keyCells": [
+    "Settings!B15",
+    "Settings!C15"
+   ],
+   "description": "Pallet handling still holds the fee from before July 2026.",
+   "fix": [
+    {
+     "cell": "Settings!B15",
+     "value": 18
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E8",
+   "type": "double-count",
+   "keyCells": [
+    "Quote!H6"
+   ],
+   "description": "The liftgate fee is added twice.",
+   "fix": [
+    {
+     "cell": "Quote!H6",
+     "formula": "ROUND(SUM(E14:E17),2)"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E9",
+   "type": "swallowed-error",
+   "keyCells": [
+    "Quote!E3"
+   ],
+   "description": "An unknown lane is silently priced as zone 3.",
+   "fix": [
+    {
+     "cell": "Quote!E3",
+     "formula": "INDEX(Lanes!$D$2:$D$18,MATCH(B4&\"-\"&B5,Lanes!$A$2:$A$18,0))"
+    }
+   ],
+   "affectsOutput": true
+  },
+  {
+   "id": "E10",
+   "type": "inconsistent-formula",
+   "keyCells": [
+    "Rates!C6",
+    "Rates!D6",
+    "Rates!E6",
+    "Rates!F6"
+   ],
+   "description": "The zone 4 row steps down by 0.85 while every other row uses 0.9.",
+   "fix": [
+    {
+     "cell": "Rates!C6",
+     "formula": "ROUND(B6*0.9,2)"
+    },
+    {
+     "cell": "Rates!D6",
+     "formula": "ROUND(C6*0.9,2)"
+    },
+    {
+     "cell": "Rates!E6",
+     "formula": "ROUND(D6*0.9,2)"
+    },
+    {
+     "cell": "Rates!F6",
+     "formula": "ROUND(E6*0.9,2)"
+    }
+   ],
+   "affectsOutput": true
+  }
+ ]
+}

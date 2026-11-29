@@ -3,10 +3,10 @@
 - [x] Owner approved `docs/SPEC.md`
 - [x] 1. Scaffold
 - [ ] 2. Holdout (on hold until the owner answers)
-- [ ] 3. Dev workbook
-- [ ] 4. Excel answers
+- [x] 3. Dev workbook (not yet opened in Excel)
+- [ ] 4. Excel answers (blocked: Excel automation denied)
 - [ ] 5. Engine
-- [ ] 6. Extract
+- [x] 6. Extract
 - [ ] 7. Rules
 - [ ] 8. Score
 - [ ] 9. Explain

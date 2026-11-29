@@ -1,0 +1,145 @@
+{
+ "inputs": {
+  "customer": {
+   "sheet": "Quote",
+   "cell": "B3",
+   "type": "text",
+   "options": [
+    "Alder Home Goods",
+    "Beacon Tools",
+    "Cobalt Garden Supply",
+    "Dune Office Co",
+    "Elm & Finch",
+    "Foxglove Foods",
+    "Granite Pet Care",
+    "Quillon Paper",
+    "Harbor Lane Crafts",
+    "Juniper Labs"
+   ]
+  },
+  "origin": {
+   "sheet": "Quote",
+   "cell": "B4",
+   "type": "text",
+   "options": [
+    "Ashford",
+    "Brookvale",
+    "Corwin"
+   ]
+  },
+  "destination": {
+   "sheet": "Quote",
+   "cell": "B5",
+   "type": "text",
+   "options": [
+    "Delmar",
+    "Eastgate",
+    "Fenwick",
+    "Glenrock",
+    "Harlow",
+    "Ironwood"
+   ]
+  },
+  "shipDate": {
+   "sheet": "Quote",
+   "cell": "B6",
+   "type": "date",
+   "min": "2026-01-02",
+   "max": "2026-12-30"
+  },
+  "pallets": {
+   "sheet": "Quote",
+   "cell": "B7",
+   "type": "number",
+   "min": 1,
+   "max": 12
+  },
+  "weight": {
+   "sheet": "Quote",
+   "cell": "B8",
+   "type": "number",
+   "min": 150,
+   "max": 9000
+  },
+  "length": {
+   "sheet": "Quote",
+   "cell": "B9",
+   "type": "number",
+   "min": 24,
+   "max": 60
+  },
+  "width": {
+   "sheet": "Quote",
+   "cell": "B10",
+   "type": "number",
+   "min": 24,
+   "max": 48
+  },
+  "height": {
+   "sheet": "Quote",
+   "cell": "B11",
+   "type": "number",
+   "min": 20,
+   "max": 72
+  },
+  "liftgate": {
+   "sheet": "Quote",
+   "cell": "B12",
+   "type": "boolean"
+  },
+  "residential": {
+   "sheet": "Quote",
+   "cell": "B13",
+   "type": "boolean"
+  },
+  "declaredValue": {
+   "sheet": "Quote",
+   "cell": "B14",
+   "type": "number",
+   "min": 0,
+   "max": 40000
+  }
+ },
+ "outputs": {
+  "billableWeight": {
+   "sheet": "Quote",
+   "cell": "H3",
+   "type": "number"
+  },
+  "baseCharge": {
+   "sheet": "Quote",
+   "cell": "H4",
+   "type": "money"
+  },
+  "fuelSurcharge": {
+   "sheet": "Quote",
+   "cell": "H5",
+   "type": "money"
+  },
+  "accessorials": {
+   "sheet": "Quote",
+   "cell": "H6",
+   "type": "money"
+  },
+  "discount": {
+   "sheet": "Quote",
+   "cell": "H7",
+   "type": "money"
+  },
+  "total": {
+   "sheet": "Quote",
+   "cell": "H8",
+   "type": "money"
+  },
+  "marginPercent": {
+   "sheet": "Quote",
+   "cell": "H9",
+   "type": "number"
+  },
+  "approval": {
+   "sheet": "Quote",
+   "cell": "H10",
+   "type": "text"
+  }
+ }
+}

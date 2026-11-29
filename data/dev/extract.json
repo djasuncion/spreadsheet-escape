@@ -1,0 +1,1609 @@
+{
+ "workbook": {
+  "sheets": [
+   {
+    "name": "Quote",
+    "hidden": false,
+    "hiddenRows": [],
+    "cells": {
+     "A1": {
+      "value": "Larkspur Freight Desk quote (demo data)"
+     },
+     "A3": {
+      "value": "Customer"
+     },
+     "B3": {
+      "value": "Cobalt Garden Supply"
+     },
+     "D3": {
+      "value": "Zone"
+     },
+     "E3": {
+      "formula": "IFERROR(INDEX(Lanes!$D$2:$D$18,MATCH(B4&\"-\"&B5,Lanes!$A$2:$A$18,0)),3)"
+     },
+     "G3": {
+      "value": "Billable weight"
+     },
+     "H3": {
+      "formula": "IF(B3=\"Quillon Paper\",B8,IF(E4>Settings!$B$20,MAX(B8,E5),B8))"
+     },
+     "A4": {
+      "value": "Origin"
+     },
+     "B4": {
+      "value": "Ashford"
+     },
+     "D4": {
+      "value": "Cube (cu in)"
+     },
+     "E4": {
+      "formula": "B9*B10*B11*B7"
+     },
+     "G4": {
+      "value": "Base charge"
+     },
+     "H4": {
+      "formula": "ROUND(MAX(E10,E11,IF(AND(B13,E3=5),E11+15,0)),2)"
+     },
+     "A5": {
+      "value": "Destination"
+     },
+     "B5": {
+      "value": "Eastgate"
+     },
+     "D5": {
+      "value": "Dim weight"
+     },
+     "E5": {
+      "formula": "ROUNDUP(E4/Settings!$B$19,0)"
+     },
+     "G5": {
+      "value": "Fuel surcharge"
+     },
+     "H5": {
+      "formula": "ROUND(H4*E13,2)"
+     },
+     "A6": {
+      "value": "Ship date"
+     },
+     "B6": {
+      "value": 46183
+     },
+     "D6": {
+      "value": "Break column"
+     },
+     "E6": {
+      "formula": "MATCH(H3-1,Rates!$B$2:$F$2,1)"
+     },
+     "G6": {
+      "value": "Accessorials"
+     },
+     "H6": {
+      "formula": "ROUND(SUM(E14:E17)+E14,2)"
+     },
+     "A7": {
+      "value": "Pallets"
+     },
+     "B7": {
+      "value": 3
+     },
+     "D7": {
+      "value": "Rate"
+     },
+     "E7": {
+      "formula": "INDEX(Rates!$B$3:$F$7,E3,E6)"
+     },
+     "G7": {
+      "value": "Discount"
+     },
+     "H7": {
+      "formula": "ROUND(H4*E19,2)"
+     },
+     "A8": {
+      "value": "Weight (lb)"
+     },
+     "B8": {
+      "value": 1450
+     },
+     "D8": {
+      "value": "Linehaul"
+     },
+     "E8": {
+      "formula": "H3/100*E7"
+     },
+     "G8": {
+      "value": "Total"
+     },
+     "H8": {
+      "formula": "ROUND(H4+H5+H6-H7,2)"
+     },
+     "A9": {
+      "value": "Length (in)"
+     },
+     "B9": {
+      "value": 48
+     },
+     "D9": {
+      "value": "Next break charge"
+     },
+     "E9": {
+      "formula": "IF(E6<5,INDEX(Rates!$B$2:$F$2,1,E6+1)/100*INDEX(Rates!$B$3:$F$7,E3,E6+1),E8)"
+     },
+     "G9": {
+      "value": "Margin %"
+     },
+     "H9": {
+      "formula": "(H8-E21)/H8*100"
+     },
+     "A10": {
+      "value": "Width (in)"
+     },
+     "B10": {
+      "value": 40
+     },
+     "D10": {
+      "value": "Better of the two"
+     },
+     "E10": {
+      "formula": "MIN(E8,E9)"
+     },
+     "G10": {
+      "value": "Approval"
+     },
+     "H10": {
+      "formula": "IF(OR(E20=\"Y\",H8>=Settings!$B$23,H9<Settings!$B$24),\"Owner\",IF(OR(H8>=Settings!$B$21,H9<Settings!$B$22),\"Manager\",\"None\"))"
+     },
+     "A11": {
+      "value": "Height (in)"
+     },
+     "B11": {
+      "value": 52
+     },
+     "D11": {
+      "value": "Zone minimum"
+     },
+     "E11": {
+      "formula": "INDEX(Rates!$G$3:$G$7,E3)"
+     },
+     "A12": {
+      "value": "Liftgate"
+     },
+     "B12": {
+      "value": false
+     },
+     "D12": {
+      "value": "Fuel table rate"
+     },
+     "E12": {
+      "formula": "VLOOKUP(B6,Settings!$A$3:$B$8,2,TRUE)"
+     },
+     "A13": {
+      "value": "Residential"
+     },
+     "B13": {
+      "value": false
+     },
+     "D13": {
+      "value": "Fuel applied"
+     },
+     "E13": {
+      "formula": "IF(E3=1,E12/2,E12)"
+     },
+     "A14": {
+      "value": "Declared value"
+     },
+     "B14": {
+      "value": 3200
+     },
+     "D14": {
+      "value": "Liftgate fee"
+     },
+     "E14": {
+      "formula": "IF(AND(B12,H3<5000),Settings!$B$13,0)"
+     },
+     "D15": {
+      "value": "Residential fee"
+     },
+     "E15": {
+      "formula": "IF(B13,Settings!$B$13,0)"
+     },
+     "D16": {
+      "value": "Pallet handling"
+     },
+     "E16": {
+      "formula": "MAX(0,B7-4)*Settings!$B$15"
+     },
+     "D17": {
+      "value": "Value cover"
+     },
+     "E17": {
+      "formula": "IF(B14>5000,(B14-5000)*Settings!$B$16,0)"
+     },
+     "D18": {
+      "value": "Tier"
+     },
+     "E18": {
+      "formula": "VLOOKUP(B3,Customers!$A$2:$B$12,2,FALSE)"
+     },
+     "D19": {
+      "value": "Discount rate"
+     },
+     "E19": {
+      "formula": "IF(WEEKDAY(B6,2)>5,0,IF(VLOOKUP(B3,Customers!$A$2:$D$12,4,FALSE)=\"FLAT12\",MAX(0.12,VLOOKUP(E18,Customers!$H$2:$I$4,2,FALSE)),VLOOKUP(E18,Customers!$H$2:$I$4,2,FALSE)))"
+     },
+     "D20": {
+      "value": "Credit hold"
+     },
+     "E20": {
+      "formula": "VLOOKUP(B3,Customers!$A$2:$E$12,5,FALSE)"
+     },
+     "D21": {
+      "value": "Carrier cost"
+     },
+     "E21": {
+      "formula": "H3/100*INDEX(Rates!$H$3:$H$7,E3)*(1+E13)+E16+E17*0.5"
+     }
+    }
+   },
+   {
+    "name": "Lanes",
+    "hidden": false,
+    "hiddenRows": [],
+    "cells": {
+     "A1": {
+      "value": "Lane"
+     },
+     "B1": {
+      "value": "Origin"
+     },
+     "C1": {
+      "value": "Destination"
+     },
+     "D1": {
+      "value": "Zone"
+     },
+     "E1": {
+      "value": "Transit days"
+     },
+     "A2": {
+      "value": "Ashford-Delmar"
+     },
+     "B2": {
+      "value": "Ashford"
+     },
+     "C2": {
+      "value": "Delmar"
+     },
+     "D2": {
+      "value": 1
+     },
+     "E2": {
+      "value": 2
+     },
+     "A3": {
+      "value": "Ashford-Eastgate"
+     },
+     "B3": {
+      "value": "Ashford"
+     },
+     "C3": {
+      "value": "Eastgate"
+     },
+     "D3": {
+      "value": 2
+     },
+     "E3": {
+      "value": 3
+     },
+     "A4": {
+      "value": "Ashford-Fenwick"
+     },
+     "B4": {
+      "value": "Ashford"
+     },
+     "C4": {
+      "value": "Fenwick"
+     },
+     "D4": {
+      "value": 3
+     },
+     "E4": {
+      "value": 4
+     },
+     "A5": {
+      "value": "Ashford-Glenrock"
+     },
+     "B5": {
+      "value": "Ashford"
+     },
+     "C5": {
+      "value": "Glenrock"
+     },
+     "D5": {
+      "value": 4
+     },
+     "E5": {
+      "value": 5
+     },
+     "A6": {
+      "value": "Ashford-Harlow"
+     },
+     "B6": {
+      "value": "Ashford"
+     },
+     "C6": {
+      "value": "Harlow"
+     },
+     "D6": {
+      "value": 2
+     },
+     "E6": {
+      "value": 3
+     },
+     "A7": {
+      "value": "Ashford-Ironwood"
+     },
+     "B7": {
+      "value": "Ashford"
+     },
+     "C7": {
+      "value": "Ironwood"
+     },
+     "D7": {
+      "value": 5
+     },
+     "E7": {
+      "value": 6
+     },
+     "A8": {
+      "value": "Brookvale-Delmar"
+     },
+     "B8": {
+      "value": "Brookvale"
+     },
+     "C8": {
+      "value": "Delmar"
+     },
+     "D8": {
+      "value": 2
+     },
+     "E8": {
+      "value": 3
+     },
+     "A9": {
+      "value": "Brookvale-Eastgate"
+     },
+     "B9": {
+      "value": "Brookvale"
+     },
+     "C9": {
+      "value": "Eastgate"
+     },
+     "D9": {
+      "value": 1
+     },
+     "E9": {
+      "value": 2
+     },
+     "A10": {
+      "value": "Brookvale-Fenwick"
+     },
+     "B10": {
+      "value": "Brookvale"
+     },
+     "C10": {
+      "value": "Fenwick"
+     },
+     "D10": {
+      "value": 3
+     },
+     "E10": {
+      "value": 4
+     },
+     "A11": {
+      "value": "Brookvale-Glenrock"
+     },
+     "B11": {
+      "value": "Brookvale"
+     },
+     "C11": {
+      "value": "Glenrock"
+     },
+     "D11": {
+      "value": 5
+     },
+     "E11": {
+      "value": 6
+     },
+     "A12": {
+      "value": "Brookvale-Harlow"
+     },
+     "B12": {
+      "value": "Brookvale"
+     },
+     "C12": {
+      "value": "Harlow"
+     },
+     "D12": {
+      "value": 4
+     },
+     "E12": {
+      "value": 5
+     },
+     "A13": {
+      "value": "Brookvale-Ironwood"
+     },
+     "B13": {
+      "value": "Brookvale"
+     },
+     "C13": {
+      "value": "Ironwood"
+     },
+     "D13": {
+      "value": 3
+     },
+     "E13": {
+      "value": 4
+     },
+     "A14": {
+      "value": "Corwin-Delmar"
+     },
+     "B14": {
+      "value": "Corwin"
+     },
+     "C14": {
+      "value": "Delmar"
+     },
+     "D14": {
+      "value": 4
+     },
+     "E14": {
+      "value": 5
+     },
+     "A15": {
+      "value": "Corwin-Eastgate"
+     },
+     "B15": {
+      "value": "Corwin"
+     },
+     "C15": {
+      "value": "Eastgate"
+     },
+     "D15": {
+      "value": 3
+     },
+     "E15": {
+      "value": 4
+     },
+     "A16": {
+      "value": "Corwin-Fenwick"
+     },
+     "B16": {
+      "value": "Corwin"
+     },
+     "C16": {
+      "value": "Fenwick"
+     },
+     "D16": {
+      "value": 1
+     },
+     "E16": {
+      "value": 2
+     },
+     "A17": {
+      "value": "Corwin-Glenrock"
+     },
+     "B17": {
+      "value": "Corwin"
+     },
+     "C17": {
+      "value": "Glenrock"
+     },
+     "D17": {
+      "value": 2
+     },
+     "E17": {
+      "value": 3
+     },
+     "A18": {
+      "value": "Corwin-Harlow"
+     },
+     "B18": {
+      "value": "Corwin"
+     },
+     "C18": {
+      "value": "Harlow"
+     },
+     "D18": {
+      "value": 5
+     },
+     "E18": {
+      "value": 6
+     }
+    }
+   },
+   {
+    "name": "Rates",
+    "hidden": false,
+    "hiddenRows": [],
+    "cells": {
+     "A1": {
+      "value": "Rate per 100 lb by zone and weight break"
+     },
+     "A2": {
+      "value": "Zone"
+     },
+     "B2": {
+      "value": 0
+     },
+     "C2": {
+      "value": 500
+     },
+     "D2": {
+      "value": 1000
+     },
+     "E2": {
+      "value": 2000
+     },
+     "F2": {
+      "value": 5000
+     },
+     "G2": {
+      "value": "Minimum"
+     },
+     "H2": {
+      "value": "Carrier cost per 100 lb"
+     },
+     "A3": {
+      "value": 1
+     },
+     "B3": {
+      "value": 28.4
+     },
+     "C3": {
+      "formula": "ROUND(B3*0.9,2)"
+     },
+     "D3": {
+      "formula": "ROUND(C3*0.9,2)"
+     },
+     "E3": {
+      "formula": "ROUND(D3*0.9,2)"
+     },
+     "F3": {
+      "formula": "ROUND(E3*0.9,2)"
+     },
+     "G3": {
+      "value": 95
+     },
+     "H3": {
+      "value": 15.9
+     },
+     "A4": {
+      "value": 2
+     },
+     "B4": {
+      "value": 33.1
+     },
+     "C4": {
+      "formula": "ROUND(B4*0.9,2)"
+     },
+     "D4": {
+      "formula": "ROUND(C4*0.9,2)"
+     },
+     "E4": {
+      "value": 25.1
+     },
+     "F4": {
+      "formula": "ROUND(E4*0.9,2)"
+     },
+     "G4": {
+      "value": 110
+     },
+     "H4": {
+      "value": 18.54
+     },
+     "A5": {
+      "value": 3
+     },
+     "B5": {
+      "value": 39.75
+     },
+     "C5": {
+      "formula": "ROUND(B5*0.9,2)"
+     },
+     "D5": {
+      "formula": "ROUND(C5*0.9,2)"
+     },
+     "E5": {
+      "formula": "ROUND(D5*0.9,2)"
+     },
+     "F5": {
+      "formula": "ROUND(E5*0.9,2)"
+     },
+     "G5": {
+      "value": 125
+     },
+     "H5": {
+      "value": 22.26
+     },
+     "A6": {
+      "value": 4
+     },
+     "B6": {
+      "value": 46.2
+     },
+     "C6": {
+      "formula": "ROUND(B6*0.85,2)"
+     },
+     "D6": {
+      "formula": "ROUND(C6*0.85,2)"
+     },
+     "E6": {
+      "formula": "ROUND(D6*0.85,2)"
+     },
+     "F6": {
+      "formula": "ROUND(E6*0.85,2)"
+     },
+     "G6": {
+      "value": "140"
+     },
+     "H6": {
+      "value": 25.87
+     },
+     "A7": {
+      "value": 5
+     },
+     "B7": {
+      "value": 54.6
+     },
+     "C7": {
+      "formula": "ROUND(B7*0.9,2)"
+     },
+     "D7": {
+      "formula": "ROUND(C7*0.9,2)"
+     },
+     "E7": {
+      "formula": "ROUND(D7*0.9,2)"
+     },
+     "F7": {
+      "formula": "ROUND(E7*0.9,2)"
+     },
+     "G7": {
+      "value": 165
+     },
+     "H7": {
+      "value": 30.58
+     }
+    }
+   },
+   {
+    "name": "Customers",
+    "hidden": false,
+    "hiddenRows": [
+     3
+    ],
+    "cells": {
+     "A1": {
+      "value": "Customer"
+     },
+     "B1": {
+      "value": "Tier"
+     },
+     "C1": {
+      "value": "Terms"
+     },
+     "D1": {
+      "value": "Deal"
+     },
+     "E1": {
+      "value": "Credit hold"
+     },
+     "H1": {
+      "value": "Tier"
+     },
+     "I1": {
+      "value": "Discount"
+     },
+     "A2": {
+      "value": "Alder Home Goods"
+     },
+     "B2": {
+      "value": "B"
+     },
+     "C2": {
+      "value": "Net 30"
+     },
+     "D2": {
+      "value": ""
+     },
+     "E2": {
+      "value": "N"
+     },
+     "H2": {
+      "value": "A"
+     },
+     "I2": {
+      "value": 0.15
+     },
+     "A3": {
+      "value": "Beacon Tools"
+     },
+     "B3": {
+      "value": "A"
+     },
+     "C3": {
+      "value": "Net 15"
+     },
+     "D3": {
+      "value": ""
+     },
+     "E3": {
+      "value": "N"
+     },
+     "H3": {
+      "value": "B"
+     },
+     "I3": {
+      "value": 0.1
+     },
+     "A4": {
+      "value": "Beacon Tools"
+     },
+     "B4": {
+      "value": "C"
+     },
+     "C4": {
+      "value": "Net 15"
+     },
+     "D4": {
+      "value": ""
+     },
+     "E4": {
+      "value": "N"
+     },
+     "H4": {
+      "value": "C"
+     },
+     "I4": {
+      "value": 0.05
+     },
+     "A5": {
+      "value": "Cobalt Garden Supply"
+     },
+     "B5": {
+      "value": "A"
+     },
+     "C5": {
+      "value": "Net 30"
+     },
+     "D5": {
+      "value": ""
+     },
+     "E5": {
+      "value": "N"
+     },
+     "A6": {
+      "value": "Dune Office Co"
+     },
+     "B6": {
+      "value": "C"
+     },
+     "C6": {
+      "value": "Net 30"
+     },
+     "D6": {
+      "value": "FLAT12"
+     },
+     "E6": {
+      "value": "N"
+     },
+     "A7": {
+      "value": "Elm & Finch"
+     },
+     "B7": {
+      "value": "B"
+     },
+     "C7": {
+      "value": "Prepaid"
+     },
+     "D7": {
+      "value": ""
+     },
+     "E7": {
+      "value": "Y"
+     },
+     "A8": {
+      "value": "Foxglove Foods"
+     },
+     "B8": {
+      "value": "A"
+     },
+     "C8": {
+      "value": "Net 45"
+     },
+     "D8": {
+      "value": "FLAT12"
+     },
+     "E8": {
+      "value": "N"
+     },
+     "A9": {
+      "value": "Granite Pet Care"
+     },
+     "B9": {
+      "value": "C"
+     },
+     "C9": {
+      "value": "Net 15"
+     },
+     "D9": {
+      "value": ""
+     },
+     "E9": {
+      "value": "N"
+     },
+     "A10": {
+      "value": "Quillon Paper"
+     },
+     "B10": {
+      "value": "B"
+     },
+     "C10": {
+      "value": "Net 30"
+     },
+     "D10": {
+      "value": ""
+     },
+     "E10": {
+      "value": "N"
+     },
+     "A11": {
+      "value": "Harbor Lane Crafts"
+     },
+     "B11": {
+      "value": "C"
+     },
+     "C11": {
+      "value": "Net 30"
+     },
+     "D11": {
+      "value": ""
+     },
+     "E11": {
+      "value": "N"
+     },
+     "A12": {
+      "value": "Juniper Labs"
+     },
+     "B12": {
+      "value": "A"
+     },
+     "C12": {
+      "value": "Net 30"
+     },
+     "D12": {
+      "value": ""
+     },
+     "E12": {
+      "value": "N"
+     }
+    }
+   },
+   {
+    "name": "Settings",
+    "hidden": false,
+    "hiddenRows": [],
+    "cells": {
+     "A1": {
+      "value": "Fuel surcharge"
+     },
+     "A2": {
+      "value": "From date"
+     },
+     "B2": {
+      "value": "Percent"
+     },
+     "A3": {
+      "value": 46023
+     },
+     "B3": {
+      "value": 0.182
+     },
+     "A4": {
+      "value": 46069
+     },
+     "B4": {
+      "value": 0.191
+     },
+     "A5": {
+      "value": 46113
+     },
+     "B5": {
+      "value": 0.205
+     },
+     "A6": {
+      "value": 46160
+     },
+     "B6": {
+      "value": 0.214
+     },
+     "A7": {
+      "value": 46204
+     },
+     "B7": {
+      "value": 0.228
+     },
+     "A8": {
+      "value": 46251
+     },
+     "B8": {
+      "value": 0.221
+     },
+     "A9": {
+      "value": 46296
+     },
+     "B9": {
+      "value": 0.236
+     },
+     "A12": {
+      "value": "Accessorial fees"
+     },
+     "A13": {
+      "value": "Liftgate"
+     },
+     "B13": {
+      "value": 65
+     },
+     "A14": {
+      "value": "Residential delivery"
+     },
+     "B14": {
+      "value": 85
+     },
+     "A15": {
+      "value": "Each pallet over 4"
+     },
+     "B15": {
+      "value": 15
+     },
+     "C15": {
+      "value": "Carrier raised pallet handling to 18 on 2026-07-01"
+     },
+     "A16": {
+      "value": "Declared value rate over 5,000"
+     },
+     "B16": {
+      "value": 0.006
+     },
+     "A18": {
+      "value": "Thresholds"
+     },
+     "A19": {
+      "value": "Dimensional divisor"
+     },
+     "B19": {
+      "value": 194
+     },
+     "A20": {
+      "value": "Cube size where dimensional weight applies"
+     },
+     "B20": {
+      "value": 130000
+     },
+     "A21": {
+      "value": "Manager: total from"
+     },
+     "B21": {
+      "value": 2500
+     },
+     "A22": {
+      "value": "Manager: margin below"
+     },
+     "B22": {
+      "value": 18
+     },
+     "A23": {
+      "value": "Owner: total from"
+     },
+     "B23": {
+      "value": 6000
+     },
+     "A24": {
+      "value": "Owner: margin below"
+     },
+     "B24": {
+      "value": 10
+     },
+     "A26": {
+      "value": "Notes"
+     },
+     "A27": {
+      "value": "Weight breaks start AT the break weight (500 lb is in the 500 column)"
+     },
+     "A28": {
+      "value": "Ask Rosa before changing anything on Quote col E"
+     }
+    }
+   }
+  ]
+ },
+ "graph": {
+  "Quote!E3": [
+   "Lanes!D2",
+   "Lanes!D3",
+   "Lanes!D4",
+   "Lanes!D5",
+   "Lanes!D6",
+   "Lanes!D7",
+   "Lanes!D8",
+   "Lanes!D9",
+   "Lanes!D10",
+   "Lanes!D11",
+   "Lanes!D12",
+   "Lanes!D13",
+   "Lanes!D14",
+   "Lanes!D15",
+   "Lanes!D16",
+   "Lanes!D17",
+   "Lanes!D18",
+   "Quote!B4",
+   "Quote!B5",
+   "Lanes!A2",
+   "Lanes!A3",
+   "Lanes!A4",
+   "Lanes!A5",
+   "Lanes!A6",
+   "Lanes!A7",
+   "Lanes!A8",
+   "Lanes!A9",
+   "Lanes!A10",
+   "Lanes!A11",
+   "Lanes!A12",
+   "Lanes!A13",
+   "Lanes!A14",
+   "Lanes!A15",
+   "Lanes!A16",
+   "Lanes!A17",
+   "Lanes!A18"
+  ],
+  "Quote!H3": [
+   "Quote!B3",
+   "Quote!B8",
+   "Quote!E4",
+   "Settings!B20",
+   "Quote!E5"
+  ],
+  "Quote!E4": [
+   "Quote!B9",
+   "Quote!B10",
+   "Quote!B11",
+   "Quote!B7"
+  ],
+  "Quote!H4": [
+   "Quote!E10",
+   "Quote!E11",
+   "Quote!B13",
+   "Quote!E3"
+  ],
+  "Quote!E5": [
+   "Quote!E4",
+   "Settings!B19"
+  ],
+  "Quote!H5": [
+   "Quote!H4",
+   "Quote!E13"
+  ],
+  "Quote!E6": [
+   "Quote!H3",
+   "Rates!B2",
+   "Rates!C2",
+   "Rates!D2",
+   "Rates!E2",
+   "Rates!F2"
+  ],
+  "Quote!H6": [
+   "Quote!E14",
+   "Quote!E15",
+   "Quote!E16",
+   "Quote!E17"
+  ],
+  "Quote!E7": [
+   "Rates!B3",
+   "Rates!C3",
+   "Rates!D3",
+   "Rates!E3",
+   "Rates!F3",
+   "Rates!B4",
+   "Rates!C4",
+   "Rates!D4",
+   "Rates!E4",
+   "Rates!F4",
+   "Rates!B5",
+   "Rates!C5",
+   "Rates!D5",
+   "Rates!E5",
+   "Rates!F5",
+   "Rates!B6",
+   "Rates!C6",
+   "Rates!D6",
+   "Rates!E6",
+   "Rates!F6",
+   "Rates!B7",
+   "Rates!C7",
+   "Rates!D7",
+   "Rates!E7",
+   "Rates!F7",
+   "Quote!E3",
+   "Quote!E6"
+  ],
+  "Quote!H7": [
+   "Quote!H4",
+   "Quote!E19"
+  ],
+  "Quote!E8": [
+   "Quote!H3",
+   "Quote!E7"
+  ],
+  "Quote!H8": [
+   "Quote!H4",
+   "Quote!H5",
+   "Quote!H6",
+   "Quote!H7"
+  ],
+  "Quote!E9": [
+   "Quote!E6",
+   "Rates!B2",
+   "Rates!C2",
+   "Rates!D2",
+   "Rates!E2",
+   "Rates!F2",
+   "Rates!B3",
+   "Rates!C3",
+   "Rates!D3",
+   "Rates!E3",
+   "Rates!F3",
+   "Rates!B4",
+   "Rates!C4",
+   "Rates!D4",
+   "Rates!E4",
+   "Rates!F4",
+   "Rates!B5",
+   "Rates!C5",
+   "Rates!D5",
+   "Rates!E5",
+   "Rates!F5",
+   "Rates!B6",
+   "Rates!C6",
+   "Rates!D6",
+   "Rates!E6",
+   "Rates!F6",
+   "Rates!B7",
+   "Rates!C7",
+   "Rates!D7",
+   "Rates!E7",
+   "Rates!F7",
+   "Quote!E3",
+   "Quote!E8"
+  ],
+  "Quote!H9": [
+   "Quote!H8",
+   "Quote!E21"
+  ],
+  "Quote!E10": [
+   "Quote!E8",
+   "Quote!E9"
+  ],
+  "Quote!H10": [
+   "Quote!E20",
+   "Quote!H8",
+   "Settings!B23",
+   "Quote!H9",
+   "Settings!B24",
+   "Settings!B21",
+   "Settings!B22"
+  ],
+  "Quote!E11": [
+   "Rates!G3",
+   "Rates!G4",
+   "Rates!G5",
+   "Rates!G6",
+   "Rates!G7",
+   "Quote!E3"
+  ],
+  "Quote!E12": [
+   "Quote!B6",
+   "Settings!A3",
+   "Settings!B3",
+   "Settings!A4",
+   "Settings!B4",
+   "Settings!A5",
+   "Settings!B5",
+   "Settings!A6",
+   "Settings!B6",
+   "Settings!A7",
+   "Settings!B7",
+   "Settings!A8",
+   "Settings!B8"
+  ],
+  "Quote!E13": [
+   "Quote!E3",
+   "Quote!E12"
+  ],
+  "Quote!E14": [
+   "Quote!B12",
+   "Quote!H3",
+   "Settings!B13"
+  ],
+  "Quote!E15": [
+   "Quote!B13",
+   "Settings!B13"
+  ],
+  "Quote!E16": [
+   "Quote!B7",
+   "Settings!B15"
+  ],
+  "Quote!E17": [
+   "Quote!B14",
+   "Settings!B16"
+  ],
+  "Quote!E18": [
+   "Quote!B3",
+   "Customers!A2",
+   "Customers!B2",
+   "Customers!A3",
+   "Customers!B3",
+   "Customers!A4",
+   "Customers!B4",
+   "Customers!A5",
+   "Customers!B5",
+   "Customers!A6",
+   "Customers!B6",
+   "Customers!A7",
+   "Customers!B7",
+   "Customers!A8",
+   "Customers!B8",
+   "Customers!A9",
+   "Customers!B9",
+   "Customers!A10",
+   "Customers!B10",
+   "Customers!A11",
+   "Customers!B11",
+   "Customers!A12",
+   "Customers!B12"
+  ],
+  "Quote!E19": [
+   "Quote!B6",
+   "Quote!B3",
+   "Customers!A2",
+   "Customers!B2",
+   "Customers!C2",
+   "Customers!D2",
+   "Customers!A3",
+   "Customers!B3",
+   "Customers!C3",
+   "Customers!D3",
+   "Customers!A4",
+   "Customers!B4",
+   "Customers!C4",
+   "Customers!D4",
+   "Customers!A5",
+   "Customers!B5",
+   "Customers!C5",
+   "Customers!D5",
+   "Customers!A6",
+   "Customers!B6",
+   "Customers!C6",
+   "Customers!D6",
+   "Customers!A7",
+   "Customers!B7",
+   "Customers!C7",
+   "Customers!D7",
+   "Customers!A8",
+   "Customers!B8",
+   "Customers!C8",
+   "Customers!D8",
+   "Customers!A9",
+   "Customers!B9",
+   "Customers!C9",
+   "Customers!D9",
+   "Customers!A10",
+   "Customers!B10",
+   "Customers!C10",
+   "Customers!D10",
+   "Customers!A11",
+   "Customers!B11",
+   "Customers!C11",
+   "Customers!D11",
+   "Customers!A12",
+   "Customers!B12",
+   "Customers!C12",
+   "Customers!D12",
+   "Quote!E18",
+   "Customers!H2",
+   "Customers!I2",
+   "Customers!H3",
+   "Customers!I3",
+   "Customers!H4",
+   "Customers!I4"
+  ],
+  "Quote!E20": [
+   "Quote!B3",
+   "Customers!A2",
+   "Customers!B2",
+   "Customers!C2",
+   "Customers!D2",
+   "Customers!E2",
+   "Customers!A3",
+   "Customers!B3",
+   "Customers!C3",
+   "Customers!D3",
+   "Customers!E3",
+   "Customers!A4",
+   "Customers!B4",
+   "Customers!C4",
+   "Customers!D4",
+   "Customers!E4",
+   "Customers!A5",
+   "Customers!B5",
+   "Customers!C5",
+   "Customers!D5",
+   "Customers!E5",
+   "Customers!A6",
+   "Customers!B6",
+   "Customers!C6",
+   "Customers!D6",
+   "Customers!E6",
+   "Customers!A7",
+   "Customers!B7",
+   "Customers!C7",
+   "Customers!D7",
+   "Customers!E7",
+   "Customers!A8",
+   "Customers!B8",
+   "Customers!C8",
+   "Customers!D8",
+   "Customers!E8",
+   "Customers!A9",
+   "Customers!B9",
+   "Customers!C9",
+   "Customers!D9",
+   "Customers!E9",
+   "Customers!A10",
+   "Customers!B10",
+   "Customers!C10",
+   "Customers!D10",
+   "Customers!E10",
+   "Customers!A11",
+   "Customers!B11",
+   "Customers!C11",
+   "Customers!D11",
+   "Customers!E11",
+   "Customers!A12",
+   "Customers!B12",
+   "Customers!C12",
+   "Customers!D12",
+   "Customers!E12"
+  ],
+  "Quote!E21": [
+   "Quote!H3",
+   "Rates!H3",
+   "Rates!H4",
+   "Rates!H5",
+   "Rates!H6",
+   "Rates!H7",
+   "Quote!E3",
+   "Quote!E13",
+   "Quote!E16",
+   "Quote!E17"
+  ],
+  "Rates!C3": [
+   "Rates!B3"
+  ],
+  "Rates!D3": [
+   "Rates!C3"
+  ],
+  "Rates!E3": [
+   "Rates!D3"
+  ],
+  "Rates!F3": [
+   "Rates!E3"
+  ],
+  "Rates!C4": [
+   "Rates!B4"
+  ],
+  "Rates!D4": [
+   "Rates!C4"
+  ],
+  "Rates!F4": [
+   "Rates!E4"
+  ],
+  "Rates!C5": [
+   "Rates!B5"
+  ],
+  "Rates!D5": [
+   "Rates!C5"
+  ],
+  "Rates!E5": [
+   "Rates!D5"
+  ],
+  "Rates!F5": [
+   "Rates!E5"
+  ],
+  "Rates!C6": [
+   "Rates!B6"
+  ],
+  "Rates!D6": [
+   "Rates!C6"
+  ],
+  "Rates!E6": [
+   "Rates!D6"
+  ],
+  "Rates!F6": [
+   "Rates!E6"
+  ],
+  "Rates!C7": [
+   "Rates!B7"
+  ],
+  "Rates!D7": [
+   "Rates!C7"
+  ],
+  "Rates!E7": [
+   "Rates!D7"
+  ],
+  "Rates!F7": [
+   "Rates!E7"
+  ]
+ },
+ "findings": [
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E3",
+   "detail": "Typed numbers: 3"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!H4",
+   "detail": "Typed numbers: 5, 15"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E9",
+   "detail": "Typed numbers: 5"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E14",
+   "detail": "Typed numbers: 5000"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E16",
+   "detail": "Typed numbers: 4"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E17",
+   "detail": "Typed numbers: 5000, 5000"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E19",
+   "detail": "Typed numbers: 5, 4, 0.12"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E20",
+   "detail": "Typed numbers: 5"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Quote!E21",
+   "detail": "Typed numbers: 0.5"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!C3",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!D3",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!E3",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!F3",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!C4",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!D4",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!F4",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!C5",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!D5",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!E5",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!F5",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!C6",
+   "detail": "Typed numbers: 0.85"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!D6",
+   "detail": "Typed numbers: 0.85"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!E6",
+   "detail": "Typed numbers: 0.85"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!F6",
+   "detail": "Typed numbers: 0.85"
+  },
+  {
+   "kind": "number-stored-as-text",
+   "ref": "Rates!G6",
+   "detail": "Text \"140\""
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!C7",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!D7",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!E7",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "number-in-formula",
+   "ref": "Rates!F7",
+   "detail": "Typed numbers: 0.9"
+  },
+  {
+   "kind": "hidden-row",
+   "ref": "Customers!3",
+   "detail": "Row 3 is hidden"
+  }
+ ]
+}
