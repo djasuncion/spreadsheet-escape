@@ -1,6 +1,7 @@
 // Reads answers that a person calculated in desktop Excel. Nothing here starts or controls Excel,
 // and nothing here calculates a value: every answer comes from what was pasted into the Results sheet.
 import ExcelJS from 'exceljs';
+import { readCell } from '../extract/read';
 import { columnLetters, isoToSerial } from '../shared/cells';
 import type { Case, CellValue, Contract, Workbook } from '../shared/types';
 
@@ -85,7 +86,7 @@ export function readAnswers(book: ExcelJS.Workbook, pack: Pack, contract: Contra
       const same =
         cell.formula === undefined
           ? found.value === cell.value || (cell.value === '' && found.value === null)
-          : found.formula?.replaceAll(' ', '') === cell.formula.replaceAll(' ', '');
+          : readCell(found, `${expected.name}!${address}`)?.formula?.replaceAll(' ', '') === cell.formula.replaceAll(' ', '');
       if (!same) fail(`${expected.name}!${address} was changed`);
     }
     actual.eachRow((row) =>

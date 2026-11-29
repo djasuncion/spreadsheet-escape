@@ -16713,108 +16713,6 @@
  {
   "id": "case-0984",
   "inputs": {
-   "customer": "Cobalt Garden Supply",
-   "origin": "Brookvale",
-   "destination": "Delmar",
-   "shipDate": "2026-02-18",
-   "pallets": 5,
-   "weight": 1000,
-   "length": 27,
-   "width": 26,
-   "height": 59,
-   "liftgate": false,
-   "residential": false,
-   "declaredValue": 33211
-  }
- },
- {
-  "id": "case-0985",
-  "inputs": {
-   "customer": "Alder Home Goods",
-   "origin": "Brookvale",
-   "destination": "Harlow",
-   "shipDate": "2026-05-18",
-   "pallets": 8,
-   "weight": 7545,
-   "length": 39,
-   "width": 40,
-   "height": 20,
-   "liftgate": false,
-   "residential": false,
-   "declaredValue": 2874
-  }
- },
- {
-  "id": "case-0986",
-  "inputs": {
-   "customer": "Foxglove Foods",
-   "origin": "Ashford",
-   "destination": "Glenrock",
-   "shipDate": "2026-02-16",
-   "pallets": 10,
-   "weight": 7716,
-   "length": 33,
-   "width": 24,
-   "height": 21,
-   "liftgate": false,
-   "residential": false,
-   "declaredValue": 5001
-  }
- },
- {
-  "id": "case-0987",
-  "inputs": {
-   "customer": "Quillon Paper",
-   "origin": "Corwin",
-   "destination": "Eastgate",
-   "shipDate": "2026-10-05",
-   "pallets": 11,
-   "weight": 8065,
-   "length": 44,
-   "width": 36,
-   "height": 71,
-   "liftgate": false,
-   "residential": false,
-   "declaredValue": 2980
-  }
- },
- {
-  "id": "case-0988",
-  "inputs": {
-   "customer": "Quillon Paper",
-   "origin": "Brookvale",
-   "destination": "Harlow",
-   "shipDate": "2026-12-27",
-   "pallets": 8,
-   "weight": 4836,
-   "length": 46,
-   "width": 32,
-   "height": 42,
-   "liftgate": false,
-   "residential": false,
-   "declaredValue": 10218
-  }
- },
- {
-  "id": "case-0989",
-  "inputs": {
-   "customer": "Cobalt Garden Supply",
-   "origin": "Brookvale",
-   "destination": "Fenwick",
-   "shipDate": "2026-04-21",
-   "pallets": 5,
-   "weight": 4942,
-   "length": 40,
-   "width": 25,
-   "height": 26,
-   "liftgate": false,
-   "residential": true,
-   "declaredValue": 32207
-  }
- },
- {
-  "id": "case-0990",
-  "inputs": {
    "customer": "Dune Office Co",
    "origin": "Corwin",
    "destination": "Delmar",
@@ -16830,24 +16728,7 @@
   }
  },
  {
-  "id": "case-0991",
-  "inputs": {
-   "customer": "Granite Pet Care",
-   "origin": "Corwin",
-   "destination": "Eastgate",
-   "shipDate": "2026-06-26",
-   "pallets": 4,
-   "weight": 1999,
-   "length": 50,
-   "width": 25,
-   "height": 26,
-   "liftgate": true,
-   "residential": false,
-   "declaredValue": 35624
-  }
- },
- {
-  "id": "case-0992",
+  "id": "case-0985",
   "inputs": {
    "customer": "Cobalt Garden Supply",
    "origin": "Brookvale",
@@ -16864,139 +16745,258 @@
   }
  },
  {
-  "id": "case-0993",
+  "id": "case-0986",
+  "inputs": {
+   "customer": "Alder Home Goods",
+   "origin": "Brookvale",
+   "destination": "Glenrock",
+   "shipDate": "2026-09-05",
+   "pallets": 4,
+   "weight": 5713,
+   "length": 24,
+   "width": 40,
+   "height": 35,
+   "liftgate": false,
+   "residential": false,
+   "declaredValue": 4999
+  }
+ },
+ {
+  "id": "case-0987",
+  "inputs": {
+   "customer": "Granite Pet Care",
+   "origin": "Brookvale",
+   "destination": "Eastgate",
+   "shipDate": "2026-06-17",
+   "pallets": 11,
+   "weight": 8715,
+   "length": 59,
+   "width": 47,
+   "height": 70,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 32104
+  }
+ },
+ {
+  "id": "case-0988",
+  "inputs": {
+   "customer": "Harbor Lane Crafts",
+   "origin": "Ashford",
+   "destination": "Ironwood",
+   "shipDate": "2026-10-03",
+   "pallets": 12,
+   "weight": 8656,
+   "length": 60,
+   "width": 48,
+   "height": 72,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 36543
+  }
+ },
+ {
+  "id": "case-0989",
+  "inputs": {
+   "customer": "Alder Home Goods",
+   "origin": "Ashford",
+   "destination": "Ironwood",
+   "shipDate": "2026-07-04",
+   "pallets": 12,
+   "weight": 9000,
+   "length": 60,
+   "width": 48,
+   "height": 72,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 40000
+  }
+ },
+ {
+  "id": "case-0990",
+  "inputs": {
+   "customer": "Alder Home Goods",
+   "origin": "Ashford",
+   "destination": "Delmar",
+   "shipDate": "2026-04-21",
+   "pallets": 5,
+   "weight": 5001,
+   "length": 39,
+   "width": 42,
+   "height": 65,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 36319
+  }
+ },
+ {
+  "id": "case-0991",
   "inputs": {
    "customer": "Quillon Paper",
    "origin": "Corwin",
-   "destination": "Harlow",
-   "shipDate": "2026-05-06",
-   "pallets": 12,
-   "weight": 5657,
-   "length": 41,
-   "width": 46,
-   "height": 57,
-   "liftgate": true,
+   "destination": "Glenrock",
+   "shipDate": "2026-03-01",
+   "pallets": 6,
+   "weight": 6657,
+   "length": 26,
+   "width": 28,
+   "height": 49,
+   "liftgate": false,
    "residential": false,
-   "declaredValue": 28378
+   "declaredValue": 8494
+  }
+ },
+ {
+  "id": "case-0992",
+  "inputs": {
+   "customer": "Cobalt Garden Supply",
+   "origin": "Corwin",
+   "destination": "Fenwick",
+   "shipDate": "2026-02-03",
+   "pallets": 5,
+   "weight": 4980,
+   "length": 59,
+   "width": 35,
+   "height": 35,
+   "liftgate": false,
+   "residential": false,
+   "declaredValue": 36867
+  }
+ },
+ {
+  "id": "case-0993",
+  "inputs": {
+   "customer": "Alder Home Goods",
+   "origin": "Ashford",
+   "destination": "Ironwood",
+   "shipDate": "2026-09-24",
+   "pallets": 10,
+   "weight": 8414,
+   "length": 58,
+   "width": 46,
+   "height": 70,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 32113
   }
  },
  {
   "id": "case-0994",
   "inputs": {
-   "customer": "Foxglove Foods",
-   "origin": "Corwin",
-   "destination": "Ironwood",
-   "shipDate": "2026-07-21",
+   "customer": "Cobalt Garden Supply",
+   "origin": "Brookvale",
+   "destination": "Fenwick",
+   "shipDate": "2026-04-21",
    "pallets": 5,
-   "weight": 8483,
-   "length": 44,
-   "width": 47,
-   "height": 29,
+   "weight": 300,
+   "length": 40,
+   "width": 25,
+   "height": 26,
    "liftgate": false,
-   "residential": false,
-   "declaredValue": 21707
+   "residential": true,
+   "declaredValue": 32207
   }
  },
  {
   "id": "case-0995",
   "inputs": {
-   "customer": "Beacon Tools",
-   "origin": "Corwin",
-   "destination": "Harlow",
-   "shipDate": "2026-07-05",
-   "pallets": 11,
-   "weight": 8852,
-   "length": 30,
-   "width": 40,
-   "height": 28,
+   "customer": "Harbor Lane Crafts",
+   "origin": "Brookvale",
+   "destination": "Ironwood",
+   "shipDate": "2026-02-01",
+   "pallets": 1,
+   "weight": 7620,
+   "length": 36,
+   "width": 39,
+   "height": 38,
    "liftgate": false,
-   "residential": false,
-   "declaredValue": 2851
+   "residential": true,
+   "declaredValue": 19335
   }
  },
  {
   "id": "case-0996",
   "inputs": {
    "customer": "Harbor Lane Crafts",
-   "origin": "Corwin",
-   "destination": "Harlow",
-   "shipDate": "2026-05-02",
-   "pallets": 10,
-   "weight": 8840,
-   "length": 24,
-   "width": 24,
-   "height": 41,
-   "liftgate": true,
+   "origin": "Brookvale",
+   "destination": "Ironwood",
+   "shipDate": "2026-02-01",
+   "pallets": 1,
+   "weight": 7620,
+   "length": 36,
+   "width": 39,
+   "height": 38,
+   "liftgate": false,
    "residential": true,
-   "declaredValue": 9875
+   "declaredValue": 19333
   }
  },
  {
   "id": "case-0997",
   "inputs": {
-   "customer": "Dune Office Co",
+   "customer": "Harbor Lane Crafts",
    "origin": "Brookvale",
-   "destination": "Fenwick",
-   "shipDate": "2026-05-30",
-   "pallets": 9,
-   "weight": 3252,
-   "length": 40,
-   "width": 48,
-   "height": 54,
+   "destination": "Ironwood",
+   "shipDate": "2026-02-01",
+   "pallets": 1,
+   "weight": 7620,
+   "length": 36,
+   "width": 39,
+   "height": 38,
    "liftgate": false,
-   "residential": false,
-   "declaredValue": 12928
+   "residential": true,
+   "declaredValue": 19337
   }
  },
  {
   "id": "case-0998",
   "inputs": {
-   "customer": "Beacon Tools",
-   "origin": "Corwin",
-   "destination": "Delmar",
-   "shipDate": "2026-07-18",
-   "pallets": 3,
-   "weight": 4368,
-   "length": 24,
-   "width": 25,
-   "height": 51,
-   "liftgate": true,
+   "customer": "Alder Home Goods",
+   "origin": "Ashford",
+   "destination": "Ironwood",
+   "shipDate": "2026-07-04",
+   "pallets": 12,
+   "weight": 9000,
+   "length": 60,
+   "width": 48,
+   "height": 72,
+   "liftgate": false,
    "residential": true,
-   "declaredValue": 12223
+   "declaredValue": 33536
   }
  },
  {
   "id": "case-0999",
   "inputs": {
    "customer": "Alder Home Goods",
-   "origin": "Brookvale",
-   "destination": "Delmar",
-   "shipDate": "2026-09-30",
+   "origin": "Ashford",
+   "destination": "Ironwood",
+   "shipDate": "2026-07-04",
    "pallets": 12,
-   "weight": 7791,
-   "length": 36,
-   "width": 31,
-   "height": 39,
-   "liftgate": true,
-   "residential": false,
-   "declaredValue": 2373
+   "weight": 9000,
+   "length": 60,
+   "width": 48,
+   "height": 72,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 33534
   }
  },
  {
   "id": "case-1000",
   "inputs": {
-   "customer": "Quillon Paper",
-   "origin": "Brookvale",
+   "customer": "Alder Home Goods",
+   "origin": "Ashford",
    "destination": "Ironwood",
-   "shipDate": "2026-07-23",
-   "pallets": 5,
-   "weight": 5174,
-   "length": 40,
-   "width": 26,
-   "height": 43,
-   "liftgate": true,
-   "residential": false,
-   "declaredValue": 24147
+   "shipDate": "2026-07-04",
+   "pallets": 12,
+   "weight": 9000,
+   "length": 60,
+   "width": 48,
+   "height": 72,
+   "liftgate": false,
+   "residential": true,
+   "declaredValue": 33538
   }
  }
 ]

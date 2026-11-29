@@ -118,7 +118,7 @@ const settingsSheet = sheet('Settings', {
   20: ['Cube size where dimensional weight applies', 130000],
   21: ['Manager: total from', 2500],
   22: ['Manager: margin below', 18],
-  23: ['Owner: total from', 4000],
+  23: ['Owner: total from', 6000],
   24: ['Owner: margin below', 10],
   26: ['Notes'],
   27: ['Weight breaks start AT the break weight (500 lb is in the 500 column)'],
@@ -235,39 +235,97 @@ const cases = generateCases(contract, boundaries, 1000, SEED);
 
 /**
  * The cube limit and the approval thresholds depend on several inputs together, so cases on each side
- * of them are searched for. For each limit: the closest value below, an exact hit if any, and above.
+ * of them are searched for: the closest value below and above, and a hit exactly on the limit.
  */
 function thresholdCases(): Case['inputs'][] {
   const engine = createEngine(messy, contract);
-  const candidates = generateCases(contract, boundaries, 40_000, SEED + 1);
+  const sample = generateCases(contract, boundaries, 6000, SEED + 1).map((c) => c.inputs);
+  // Large shipments too, because the highest totals are rare in an even sample.
+  const heavy = sample.map((inputs, i): Case['inputs'] => ({
+    ...inputs,
+    pallets: 10 + (i % 3),
+    weight: 8000 + ((i * 37) % 1001),
+    length: 56 + (i % 5),
+    width: 44 + (i % 5),
+    height: 66 + (i % 7),
+    declaredValue: 30000 + ((i * 101) % 10001),
+    // Weekend ship dates carry no discount, and the zone 5 lane with residential delivery costs most.
+    ...(i % 2 === 0 ? { shipDate: i % 4 === 0 ? '2026-07-04' : '2026-10-03' } : {}),
+    ...(i % 3 === 0 ? { origin: 'Ashford', destination: 'Ironwood', residential: true } : {}),
+  }));
+  // Variations around the largest shipment on the costliest lane, on a Saturday with a high fuel rate.
+  const largest = CUSTOMERS.flatMap(([customer]) =>
+    [69, 70, 71, 72].flatMap((height) =>
+      [58, 59, 60].map((length): Case['inputs'] => ({
+        customer, origin: 'Ashford', destination: 'Ironwood', shipDate: '2026-07-04', pallets: 12,
+        weight: 9000, length, width: 48, height, liftgate: false, residential: true, declaredValue: 40000,
+      })),
+    ),
+  );
+  const candidates = [...sample, ...heavy, ...largest];
+  const read = (inputs: Case['inputs'], cell: string) => {
+    engine.setInputs(inputs);
+    return engine.read(cell);
+  };
+  const found: Case['inputs'][] = [];
+
   const limits: [string, number][] = [
     ['Quote!E4', 130_000],
     ['Quote!H8', 2500],
-    ['Quote!H8', 4000],
+    ['Quote!H8', 6000],
     ['Quote!H9', 18],
     ['Quote!H9', 10],
   ];
   type Best = { distance: number; inputs: Case['inputs'] } | undefined;
-  const best = limits.map((): [Best, Best, Best] => [undefined, undefined, undefined]);
-  for (const c of candidates) {
-    engine.setInputs(c.inputs);
+  const best = limits.map((): [Best, Best] => [undefined, undefined]);
+  for (const inputs of candidates) {
+    engine.setInputs(inputs);
     limits.forEach(([cell, limit], i) => {
       const value = engine.read(cell);
-      if (typeof value !== 'number') return;
-      const side = value < limit ? 0 : value === limit ? 1 : 2;
+      if (typeof value !== 'number' || value === limit) return;
+      const side = value < limit ? 0 : 1;
       const distance = Math.abs(value - limit);
       const current = best[i]![side];
-      if (!current || distance < current.distance) best[i]![side] = { distance, inputs: c.inputs };
+      if (!current || distance < current.distance) best[i]![side] = { distance, inputs };
     });
   }
-  // Cubes exactly on the limit are too rare to meet by chance.
-  const exactCube = { ...candidates[0]!.inputs, pallets: 5, length: 40, width: 25, height: 26, customer: 'Cobalt Garden Supply' };
   limits.forEach(([cell, limit], i) => {
-    const hit = (side: number) => (best[i]![side] ? best[i]![side]!.distance.toFixed(4) : 'none');
-    console.log(`threshold ${cell} ${limit}: nearest below ${hit(0)}, exact ${hit(1)}, above ${hit(2)}`);
+    const [below, above] = best[i]!;
+    console.log(`threshold ${cell} ${limit}: nearest below ${below?.distance.toFixed(4) ?? 'none'}, above ${above?.distance.toFixed(4) ?? 'none'}`);
+    for (const side of [below, above]) if (side) found.push(side.inputs);
   });
+
+  // Exactly 130,000 cubic inches, light enough that dimensional weight would change the price.
+  const cube = { pallets: 5, length: 40, width: 25, height: 26, weight: 300, customer: 'Cobalt Garden Supply' };
+  found.push({ ...candidates[0]!, ...cube });
+
+  // Declared value above 5,000 moves the total by 0.6 cents per unit, so an exact total can be solved for.
+  for (const [limit, marginFloor] of [[2500, 18], [6000, 10]] as const) {
+    let hit: Case['inputs'] | undefined;
+    for (const inputs of candidates) {
+      if (inputs.customer === 'Elm & Finch') continue;
+      const start = { ...inputs, declaredValue: 5000 };
+      const total = read(start, 'Quote!H8');
+      if (typeof total !== 'number' || total >= limit || limit - total > 200) continue;
+      const guess = 5000 + Math.round((limit - total) / 0.006);
+      for (let declaredValue = guess - 3; declaredValue <= guess + 3 && !hit; declaredValue += 1) {
+        const trial = { ...inputs, declaredValue };
+        // The other approval reasons must not apply, so the total alone decides.
+        if (declaredValue <= 40000 && read(trial, 'Quote!H8') === limit && Number(read(trial, 'Quote!H9')) >= marginFloor) {
+          hit = trial;
+        }
+      }
+      if (hit) break;
+    }
+    console.log(`threshold Quote!H8 ${limit}: exact ${hit ? 'found' : 'NOT found'}`);
+    // Two units of declared value either way is about one cent just below and just above.
+    if (hit) {
+      const value = Number(hit.declaredValue);
+      found.push(hit, { ...hit, declaredValue: value - 2 }, { ...hit, declaredValue: Math.min(40000, value + 2) });
+    }
+  }
   engine.dispose();
-  return [exactCube, ...best.flat().flatMap((b) => (b ? [b.inputs] : []))];
+  return found;
 }
 
 thresholdCases().forEach((inputs, i, all) => {

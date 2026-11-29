@@ -90,6 +90,14 @@ describe('rules against the engine', () => {
     expect(mismatches(text('Quote!E6', '"value":1', '"value":0'))).toEqual([]);
   }, 60_000);
 
+  it.each<[string, string, string, string]>([
+    ['cube limit', 'Quote!H3', '"op":"gt"', '"op":"gte"'],
+    ['Manager total', 'Quote!H10', '"op":"gte","left":{"op":"ref","cell":"Quote!H8"},"right":{"op":"ref","cell":"Settings!B21"}', '"op":"gt","left":{"op":"ref","cell":"Quote!H8"},"right":{"op":"ref","cell":"Settings!B21"}'],
+    ['Owner total', 'Quote!H10', '"op":"gte","left":{"op":"ref","cell":"Quote!H8"},"right":{"op":"ref","cell":"Settings!B23"}', '"op":"gt","left":{"op":"ref","cell":"Quote!H8"},"right":{"op":"ref","cell":"Settings!B23"}'],
+  ])('reports a wrong comparison at the %s', (_, target, from, to) => {
+    expect(mismatches(text(target, from, to)).length).toBeGreaterThan(0);
+  }, 60_000);
+
   it('reports a changed table value', () => {
     const changed: Workbook = structuredClone(workbook);
     changed.sheets.find((s) => s.name === 'Rates')!.cells.B3 = { value: 28.5 };

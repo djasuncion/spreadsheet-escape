@@ -19,4 +19,5 @@ One line each, newest last: `YYYY-MM-DD: decision. Why.`
 - 2026-11-29: A new test first expected a changed weight-break boundary to be detected. No case can detect it, because the next-break rule cancels it, so the expectation was wrong. The test now records that. 21 rule changes and 1 table change are still each reported.
 - 2026-11-29: Excel is not automated. A person produces the dev answers with Excel data tables, following docs/EXCEL.md. `npm run excel` only prepares the files and reads them back. Replaces the COM script in SPEC sections 9 and 10 for the dev workbook.
 - 2026-11-29: Each single fix is checked on every tenth case (100 cases), chosen without looking at any result.
-- 2026-11-29: The Owner approval threshold by total changed from 6,000 to 4,000. No valid input reached 6,000, so the rule could never apply. No score had run on the workbook.
+- 2026-11-29: An earlier commit lowered the Owner total threshold to 4,000, saying no valid input reached 6,000. That was false: only a sample had been checked, and large shipments do pass 6,000 in the engine. The threshold is 6,000 again, with cases built to land below, on and above it.
+- 2026-11-29: No dev case has a margin of exactly 18 or 10, because margin is an unrounded quotient. A wrong comparison exactly at those two limits would not be detected. Cases sit on both sides.
