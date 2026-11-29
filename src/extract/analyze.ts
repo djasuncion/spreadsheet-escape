@@ -14,7 +14,11 @@ export function dependencies(formula: string, sheet: string): string[] {
   return [...found];
 }
 
-export type Finding = { kind: 'number-in-formula' | 'number-stored-as-text' | 'hidden-row' | 'hidden-sheet'; ref: string; detail: string };
+export type Finding = {
+  kind: 'number-in-formula' | 'number-stored-as-text' | 'hidden-row' | 'hidden-column' | 'hidden-sheet';
+  ref: string;
+  detail: string;
+};
 
 export type Analysis = { graph: Record<string, string[]>; findings: Finding[] };
 
@@ -25,6 +29,9 @@ export function analyze(workbook: Workbook): Analysis {
     if (sheet.hidden) findings.push({ kind: 'hidden-sheet', ref: sheet.name, detail: 'Sheet is hidden' });
     for (const row of sheet.hiddenRows) {
       findings.push({ kind: 'hidden-row', ref: `${sheet.name}!${row}`, detail: `Row ${row} is hidden` });
+    }
+    for (const column of sheet.hiddenColumns ?? []) {
+      findings.push({ kind: 'hidden-column', ref: `${sheet.name}!${column}`, detail: `Column ${column} is hidden` });
     }
     for (const [address, cell] of Object.entries(sheet.cells)) {
       const ref = `${sheet.name}!${address}`;

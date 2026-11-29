@@ -56,6 +56,7 @@ export type RuleResult =
 
 export function createRuleApp(workbook: Workbook, contract: Contract, rules: Rule[]) {
   const byTarget = new Map(rules.map((r) => [r.target.replaceAll('$', ''), r]));
+  if (byTarget.size !== rules.length) throw new Error('Two rules have the same target');
   const inputCells = new Map(
     Object.entries(contract.inputs).map(([id, s]) => [`${s.sheet}!${s.cell}`, { id, type: s.type }]),
   );
@@ -89,6 +90,7 @@ export function createRuleApp(workbook: Workbook, contract: Contract, rules: Rul
       active.add(ref);
       try {
         const value = run(rule.expr);
+        if (typeof value === 'number' && !Number.isFinite(value)) throw new SheetError('#NUM!');
         memo.set(ref, value);
         return value;
       } catch (error) {
@@ -137,7 +139,12 @@ export function createRuleApp(workbook: Workbook, contract: Contract, rules: Rul
         case 'or':
           return e.args.map((a) => toBoolean(run(a))).some(Boolean);
         case 'concat':
-          return e.args.map((a) => String(run(a) ?? '')).join('');
+          return e.args
+            .map((a) => {
+              const part = run(a);
+              return typeof part === 'boolean' ? String(part).toUpperCase() : String(part ?? '');
+            })
+            .join('');
         case 'sub':
           return toNumber(run(e.left)) - toNumber(run(e.right));
         case 'div': {
@@ -166,7 +173,7 @@ export function createRuleApp(workbook: Workbook, contract: Contract, rules: Rul
           try {
             return run(e.value);
           } catch (error) {
-            if (error instanceof SheetError) return run(e.fallback);
+            if (error instanceof SheetError && error.code !== '#CYCLE!') return run(e.fallback);
             throw error;
           }
         case 'round':

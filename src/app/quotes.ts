@@ -63,23 +63,31 @@ function record(state: State, context: Context, entry: Pick<AuditEntry, 'action'
   return [...state.audit, { at: context.now, who: context.user.name, role: context.user.role, ...entry }];
 }
 
+/** A price with an error in any output is not a price. */
+function priceOf(context: Context, inputs: Case['inputs']): ReturnType<Pricer> {
+  const priced = context.price(inputs);
+  if (!priced.ok) return priced;
+  const broken = Object.entries(priced.price.outputs).find(([, v]) => v === null || typeof v === 'object');
+  return broken ? { ok: false, reason: `No price: ${broken[0]} is an error.` } : priced;
+}
+
 export function createQuote(state: State, context: Context, inputs: Case['inputs']): Result {
   const reason = refusal(context.user, 'create');
   if (reason) return { ok: false, reason };
-  const priced = context.price(inputs);
+  const priced = priceOf(context, inputs);
   if (!priced.ok) return priced;
   const quote: Quote = {
     id: `Q-${String(state.quotes.length + 1).padStart(4, '0')}`,
     createdBy: context.user.name,
     status: 'Draft',
-    inputs,
+    inputs: { ...inputs },
     price: priced.price,
   };
   return {
     ok: true,
     state: {
       quotes: [...state.quotes, quote],
-      audit: record(state, context, { action: 'create', subject: quote.id, before: null, after: { inputs, price: priced.price } }),
+      audit: record(state, context, { action: 'create', subject: quote.id, before: null, after: { inputs: { ...inputs }, price: priced.price } }),
     },
   };
 }
@@ -90,6 +98,8 @@ export function actOnQuote(state: State, context: Context, id: string, action: M
   const quote = state.quotes.find((q) => q.id === id);
   const reason = refusal(context.user, action, quote);
   if (reason || !quote) return { ok: false, reason: reason ?? 'No such quote.' };
+  // Inputs change only through edit, so every change is logged.
+  if (inputs && action !== 'edit') return { ok: false, reason: 'Edit the quote to change its inputs.' };
 
   let next: Quote = quote;
   let audit = state.audit as AuditEntry[];
@@ -99,9 +109,10 @@ export function actOnQuote(state: State, context: Context, id: string, action: M
 
   if (action === 'edit' || action === 'submit') {
     // Open quotes take the current rules when saved. Issued quotes are never repriced.
-    const priced = context.price(inputs ?? quote.inputs);
+    const wanted = { ...(inputs ?? quote.inputs) };
+    const priced = priceOf(context, wanted);
     if (!priced.ok) return priced;
-    next = { ...quote, inputs: inputs ?? quote.inputs, price: priced.price };
+    next = { ...quote, inputs: wanted, price: priced.price };
     if (action === 'edit') {
       log({ action: 'edit', subject: id, before: quote.inputs, after: next.inputs });
     }

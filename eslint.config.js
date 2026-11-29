@@ -5,6 +5,8 @@ const ENGINE = '(^|/)engine(/|$)';
 const HYPERFORMULA = '^hyperformula(/|$)';
 const ANSWER_KEY = 'planted';
 const EXPECTED = '(^|/)expected(/|$)';
+// These folders may use a calculator, so neither calculator may go through them.
+const HIGHER = '(^|/)(app|extract|pipeline|score|ui)(/|$)';
 
 // One block per folder: when two blocks match a file, the later one replaces the earlier rule options.
 const forbid = (files, patterns, ignores = []) => ({
@@ -37,9 +39,9 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   forbid(['src/{app,ui}/**', 'src/*.{ts,tsx}'], [ANSWER_KEY]),
   // Shared modules must not become a bridge between the two calculators.
-  forbid(['src/compare/**', 'src/shared/**'], [ANSWER_KEY, RULES, ENGINE, HYPERFORMULA]),
-  forbid(['src/engine/**'], [RULES, EXPECTED, ANSWER_KEY]),
-  forbid(['src/rules/**'], [ENGINE, HYPERFORMULA, EXPECTED, ANSWER_KEY]),
+  forbid(['src/compare/**', 'src/shared/**'], [ANSWER_KEY, RULES, ENGINE, HYPERFORMULA, HIGHER]),
+  forbid(['src/engine/**'], [RULES, EXPECTED, ANSWER_KEY, HIGHER]),
+  forbid(['src/rules/**'], [ENGINE, HYPERFORMULA, EXPECTED, ANSWER_KEY, HIGHER]),
   forbid(['src/{extract,pipeline}/**'], [EXPECTED, ANSWER_KEY]),
   forbid(['scripts/**'], [EXPECTED, ANSWER_KEY], ANSWER_READERS),
 );

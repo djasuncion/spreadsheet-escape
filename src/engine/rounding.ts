@@ -1,5 +1,5 @@
-// HyperFormula rounds the raw binary number, so ROUND(1.005,2) gives 1. Desktop Excel works from
-// 15 significant digits. This replaces the three rounding functions on the engine side only. It works
+// HyperFormula rounds the raw binary number, so ROUND(1.005,2) gives 1. Desktop Excel is expected to
+// work from 15 significant digits (assumed, not yet confirmed in Excel). This replaces the three rounding functions on the engine side only. It works
 // on decimal text and deliberately shares nothing with the rule evaluator.
 import { FunctionArgumentType, FunctionPlugin, HyperFormula } from 'hyperformula';
 

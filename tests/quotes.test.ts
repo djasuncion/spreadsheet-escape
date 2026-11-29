@@ -78,6 +78,27 @@ describe('quote workflow', () => {
     refused(actOnQuote(draft(), as('Manager'), 'Q-0001', 'issue'));
   });
 
+  it('changes inputs only through edit', () => {
+    refused(actOnQuote(draft(), as('Sales'), 'Q-0001', 'submit', { weight: 999 }));
+  });
+
+  it('refuses a price that contains an error', () => {
+    const broken: Context = {
+      ...as('Sales'),
+      price: () => ({ ok: true, price: { outputs: { total: { error: '#N/A' }, approval: 'None' }, ruleVersion: 1 } }),
+    };
+    refused(createQuote(empty, broken, {}));
+    refused(actOnQuote(draft(), broken, 'Q-0001', 'submit'));
+  });
+
+  it('does not let a caller change a stored quote or its history', () => {
+    const inputs = { weight: 1 };
+    const state = ok(createQuote(empty, as('Sales'), inputs));
+    inputs.weight = 50;
+    expect(state.quotes[0]?.inputs).toEqual({ weight: 1 });
+    expect(state.audit[0]?.after).toMatchObject({ inputs: { weight: 1 } });
+  });
+
   it('only ever appends to the audit trail', () => {
     const first = draft();
     const second = ok(actOnQuote(first, as('Sales'), 'Q-0001', 'submit'));

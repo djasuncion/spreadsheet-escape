@@ -20,6 +20,13 @@ const FORBIDDEN: [string, string][] = [
   ['src/rules/x.ts', 'hyperformula/es'],
   ['src/compare/x.ts', '../rules/evaluate'],
   ['src/compare/x.ts', '../engine'],
+  ['src/rules/x.ts', '../score/x'],
+  ['src/rules/x.ts', '../pipeline/verify'],
+  ['src/rules/x.ts', '../extract/analyze'],
+  ['src/engine/x.ts', '../app/quotes'],
+  ['src/engine/x.ts', '../pipeline/verify'],
+  ['src/compare/x.ts', '../pipeline/verify'],
+  ['src/shared/x.ts', '../score/report'],
   ['src/extract/x.ts', '../../data/dev/expected/planted.json'],
   ['src/pipeline/x.ts', '../../data/dev/expected/planted.json'],
   ['src/ui/x.ts', '../../data/dev/expected/planted.json'],
@@ -71,7 +78,7 @@ describe('file reads', () => {
       (f) =>
         !mayReadAnswers.test(f) &&
         /^(src\/(engine|rules|extract|pipeline)\/|scripts\/)/.test(f) &&
-        /expected\//.test(readFileSync(f, 'utf8')),
+        /expected\/|['"`]expected['"`]/.test(readFileSync(f, 'utf8')),
     );
     expect(offenders).toEqual([]);
   });

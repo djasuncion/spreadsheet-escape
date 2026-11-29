@@ -30,6 +30,7 @@ export function expandRef(ref: string): string[] | null {
   if (last === undefined) return [`${start.sheet}!${columnLetters(start.col)}${start.row}`];
   const end = parseAddress(`${start.sheet}!${last}`);
   if (!end || end.col < start.col || end.row < start.row) return null;
+  if ((end.row - start.row + 1) * (end.col - start.col + 1) > 10_000) return null;
   const out: string[] = [];
   for (let row = start.row; row <= end.row; row += 1) {
     for (let col = start.col; col <= end.col; col += 1) {
@@ -42,14 +43,14 @@ export function expandRef(ref: string): string[] | null {
 export function applyPatches(workbook: Workbook, patches: CellPatch[]): Workbook {
   const sheets = workbook.sheets.map((s) => ({ ...s, cells: { ...s.cells } }));
   for (const { cell, value, formula } of patches) {
-    const [name = '', address = ''] = cell.split('!');
+    const [name = '', address = ''] = cell.replaceAll('$', '').split('!');
     const sheet = sheets.find((s) => s.name === name);
     if (!sheet || !parseAddress(cell)) throw new Error(`Unknown patch cell ${cell}`);
     if (formula !== undefined) sheet.cells[address] = { formula };
     else if (value !== undefined) sheet.cells[address] = { value };
     else delete sheet.cells[address];
   }
-  return { sheets };
+  return { ...workbook, sheets };
 }
 
 const DAY = 86_400_000;

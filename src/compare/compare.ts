@@ -12,6 +12,8 @@ export function sameValue(type: OutputType, left: CellValue | undefined, right: 
   }
   if (type === 'text') return left === right;
   if (typeof left !== 'number' || typeof right !== 'number') return false;
+  // A spreadsheet has no infinity, and the tolerance below would accept anything against it.
+  if (!Number.isFinite(left) || !Number.isFinite(right)) return false;
   if (type === 'money') {
     // A fraction of a cent is a mismatch, not something to round away.
     const cents = (v: number) => (Math.abs(v * 100 - Math.round(v * 100)) < 1e-6 ? Math.round(v * 100) : v * 100);

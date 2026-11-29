@@ -23,7 +23,8 @@ function mismatches(rules: Rule[], book: Workbook = workbook): string[] {
   const app = createRuleApp(book, contract, rules);
   return cases.flatMap((c, i) => {
     const result = app(c.inputs);
-    return result.ok && compareOutputs(contract, engineOutputs[i]!, result.outputs).length === 0 ? [] : [c.id];
+    if (!result.ok) throw new Error(`No price: no rule for ${result.missing}`);
+    return compareOutputs(contract, engineOutputs[i]!, result.outputs).length === 0 ? [] : [c.id];
   });
 }
 
@@ -146,10 +147,17 @@ describe('evaluator operations', () => {
     ['bare range', range, { error: '#VALUE!' }],
     ['unknown sheet', { op: 'ref', cell: 'Q!A1' }, { error: '#REF!' }],
     ['cycle', { op: 'ref', cell: 'S!Z1' }, { error: '#CYCLE!' }],
+    ['ifError keeps a cycle', { op: 'ifError', value: { op: 'ref', cell: 'S!Z1' }, fallback: n(3) }, { error: '#CYCLE!' }],
+    ['boolean as text', { op: 'concat', args: [n(true)] }, 'TRUE'],
+    ['infinity is not a result', { op: 'add', args: [n('Infinity')] }, { error: '#NUM!' }],
     ['Monday is 1', { op: 'weekday', date: n(46027) }, 1],
     ['Sunday is 7', { op: 'weekday', date: n(46026) }, 7],
   ])('%s', (_, expr, expected) => {
     expect(calc(expr)).toEqual(expected);
+  });
+
+  it('refuses two rules for one cell', () => {
+    expect(() => createRuleApp(workbook, contract, [...referenceRules, referenceRules[0]!])).toThrow('same target');
   });
 
   it('rounds halves away from zero despite binary noise', () => {
@@ -176,6 +184,12 @@ describe('compare', () => {
     expect(sameValue('money', { error: '#N/A' }, { error: '#N/A' })).toBe(true);
     expect(sameValue('money', { error: '#N/A' }, { error: '#REF!' })).toBe(false);
     expect(sameValue('money', undefined, undefined)).toBe(false);
+    for (const type of ['money', 'number'] as const) {
+      expect(sameValue(type, Infinity, 5)).toBe(false);
+      expect(sameValue(type, 5, -Infinity)).toBe(false);
+      expect(sameValue(type, Infinity, Infinity)).toBe(false);
+      expect(sameValue(type, NaN, NaN)).toBe(false);
+    }
   });
 
   it('treats a missing output as a mismatch', () => {

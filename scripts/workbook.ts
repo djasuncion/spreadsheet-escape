@@ -4,7 +4,7 @@ import ExcelJS from 'exceljs';
 import { createEngine } from '../src/engine/engine';
 import { boundaryShare, generateCases, type Boundaries } from '../src/pipeline/cases';
 import { applyPatches, columnLetters } from '../src/shared/cells';
-import type { Cell, CellPatch, Contract, Sheet, Workbook } from '../src/shared/types';
+import type { Case, Cell, CellPatch, Contract, Sheet, Workbook } from '../src/shared/types';
 
 const SEED = 20261129;
 const OUT = 'data/dev';
@@ -118,7 +118,7 @@ const settingsSheet = sheet('Settings', {
   20: ['Cube size where dimensional weight applies', 130000],
   21: ['Manager: total from', 2500],
   22: ['Manager: margin below', 18],
-  23: ['Owner: total from', 6000],
+  23: ['Owner: total from', 4000],
   24: ['Owner: margin below', 10],
   26: ['Notes'],
   27: ['Weight breaks start AT the break weight (500 lb is in the 500 column)'],
@@ -232,6 +232,48 @@ const KEEP = ['E2', 'E4', 'E7', 'E10'];
 const decisions = Object.fromEntries(errors.map((e) => [e.id, KEEP.includes(e.id) ? 'keep' : 'fix']));
 
 const cases = generateCases(contract, boundaries, 1000, SEED);
+
+/**
+ * The cube limit and the approval thresholds depend on several inputs together, so cases on each side
+ * of them are searched for. For each limit: the closest value below, an exact hit if any, and above.
+ */
+function thresholdCases(): Case['inputs'][] {
+  const engine = createEngine(messy, contract);
+  const candidates = generateCases(contract, boundaries, 40_000, SEED + 1);
+  const limits: [string, number][] = [
+    ['Quote!E4', 130_000],
+    ['Quote!H8', 2500],
+    ['Quote!H8', 4000],
+    ['Quote!H9', 18],
+    ['Quote!H9', 10],
+  ];
+  type Best = { distance: number; inputs: Case['inputs'] } | undefined;
+  const best = limits.map((): [Best, Best, Best] => [undefined, undefined, undefined]);
+  for (const c of candidates) {
+    engine.setInputs(c.inputs);
+    limits.forEach(([cell, limit], i) => {
+      const value = engine.read(cell);
+      if (typeof value !== 'number') return;
+      const side = value < limit ? 0 : value === limit ? 1 : 2;
+      const distance = Math.abs(value - limit);
+      const current = best[i]![side];
+      if (!current || distance < current.distance) best[i]![side] = { distance, inputs: c.inputs };
+    });
+  }
+  // Cubes exactly on the limit are too rare to meet by chance.
+  const exactCube = { ...candidates[0]!.inputs, pallets: 5, length: 40, width: 25, height: 26, customer: 'Cobalt Garden Supply' };
+  limits.forEach(([cell, limit], i) => {
+    const hit = (side: number) => (best[i]![side] ? best[i]![side]!.distance.toFixed(4) : 'none');
+    console.log(`threshold ${cell} ${limit}: nearest below ${hit(0)}, exact ${hit(1)}, above ${hit(2)}`);
+  });
+  engine.dispose();
+  return [exactCube, ...best.flat().flatMap((b) => (b ? [b.inputs] : []))];
+}
+
+thresholdCases().forEach((inputs, i, all) => {
+  const at = cases.length - all.length + i;
+  cases[at] = { id: cases[at]!.id, inputs };
+});
 
 function run(workbook: Workbook): string[] {
   const engine = createEngine(workbook, contract);

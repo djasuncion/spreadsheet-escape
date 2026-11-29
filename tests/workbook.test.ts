@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '../src/engine/engine';
 import { analyze, dependencies } from '../src/extract/analyze';
-import { readWorkbook } from '../src/extract/read';
+import ExcelJS from 'exceljs';
+import { fromExcelJs, readWorkbook } from '../src/extract/read';
 import { applyPatches, columnLetters, columnNumber, expandRef, isoToSerial, serialToIso } from '../src/shared/cells';
 import type { Case, Contract } from '../src/shared/types';
 
@@ -16,6 +17,7 @@ describe('cell helpers', () => {
     expect(expandRef('Rates!$B$3:C4')).toEqual(['Rates!B3', 'Rates!C3', 'Rates!B4', 'Rates!C4']);
     expect(expandRef('nonsense')).toBeNull();
     expect(expandRef('Rates!C4:B3')).toBeNull();
+    expect(expandRef('Rates!A1:ZZZ99999999')).toBeNull();
     expect(isoToSerial('2026-01-01')).toBe(46023);
     expect(serialToIso(46023)).toBe('2026-01-01');
   });
@@ -24,6 +26,7 @@ describe('cell helpers', () => {
     const patched = applyPatches(workbook, [{ cell: 'Settings!B15', value: 18 }]);
     const fee = (w: typeof workbook) => w.sheets.find((s) => s.name === 'Settings')?.cells.B15?.value;
     expect([fee(workbook), fee(patched)]).toEqual([15, 18]);
+    expect(fee(applyPatches(workbook, [{ cell: 'Settings!$B$15', value: 19 }]))).toBe(19);
     expect(() => applyPatches(workbook, [{ cell: 'Nope!A1' }])).toThrow('Unknown patch cell');
   });
 });
@@ -36,6 +39,28 @@ describe('extract', () => {
     expect(analysis.graph['Quote!H8']).toEqual(['Quote!H4', 'Quote!H5', 'Quote!H6', 'Quote!H7']);
   });
 
+  it('reads filled-down formulas, names, hidden columns, validations and comments', async () => {
+    const made = new ExcelJS.Workbook();
+    const sheet = made.addWorksheet('S');
+    sheet.getCell('A1').value = 1;
+    sheet.getCell('A2').value = 2;
+    sheet.fillFormula('B1:B2', 'A1*2');
+    sheet.getCell('C1').note = 'ask first';
+    sheet.getCell('C1').value = 'x';
+    sheet.getCell('D1').dataValidation = { type: 'list', formulae: ['"a,b"'] };
+    sheet.getCell('E1').value = 5;
+    sheet.getColumn('E').hidden = true;
+    made.definedNames.add('S!$A$1', 'Rate');
+    const copy = new ExcelJS.Workbook();
+    await copy.xlsx.load(await made.xlsx.writeBuffer());
+    const read = fromExcelJs(copy);
+    expect(read.sheets[0]?.cells.B2).toEqual({ formula: 'A2*2' });
+    expect(read.sheets[0]?.comments?.C1).toBe('ask first');
+    expect(read.sheets[0]?.validations?.D1).toContain('list');
+    expect(read.sheets[0]?.hiddenColumns).toEqual(['E']);
+    expect(read.names?.[0]?.name).toBe('Rate');
+  });
+
   it('expands ranges and ignores quoted text and function names', () => {
     expect(dependencies('IF(A1="B2",SUM($C$1:C2),LOG10(Rates!D4))', 'Quote')).toEqual([
       'Quote!A1',
@@ -44,6 +69,27 @@ describe('extract', () => {
       'Rates!D4',
     ]);
   });
+});
+
+describe('dev cases', () => {
+  it('sit on both sides of the cube limit and each approval threshold', () => {
+    const engine = createEngine(workbook, contract);
+    const values = cases.map((c) => {
+      engine.setInputs(c.inputs);
+      return ['E4', 'H8', 'H9'].map((cell) => Number(engine.read(`Quote!${cell}`)));
+    });
+    engine.dispose();
+    const near = (column: number, limit: number, within: number) => {
+      const close = values.map((v) => v[column]! - limit).filter((d) => Math.abs(d) <= within);
+      return [close.some((d) => d < 0), close.some((d) => d >= 0)];
+    };
+    expect(values.some((v) => v[0] === 130_000)).toBe(true);
+    expect(near(0, 130_000, 500)).toEqual([true, true]);
+    expect(near(1, 2500, 2)).toEqual([true, true]);
+    expect(near(1, 4000, 5)).toEqual([true, true]);
+    expect(near(2, 18, 0.1)).toEqual([true, true]);
+    expect(near(2, 10, 0.5)).toEqual([true, true]);
+  }, 60_000);
 });
 
 describe('engine on the dev workbook', () => {
