@@ -6,3 +6,5 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 - Project folders, rules and brief.
+- Approved V1 spec and build plan.
+- Project scaffold with verify and score commands, GPL-3.0-only license.

@@ -1,0 +1,21 @@
+# To do
+
+- [x] Owner approved `docs/SPEC.md`
+- [x] 1. Scaffold
+- [ ] 2. Holdout (on hold until the owner answers)
+- [ ] 3. Dev workbook
+- [ ] 4. Excel answers
+- [ ] 5. Engine
+- [ ] 6. Extract
+- [ ] 7. Rules
+- [ ] 8. Score
+- [ ] 9. Explain
+- [ ] 10. Keep or Fix
+- [ ] 11. Mutation tests
+- [ ] 12. App core
+- [ ] 13. Proof page
+- [ ] 14. Rules and Errors pages
+- [ ] 15. App and Report pages
+- [ ] 16. Browser tests
+- [ ] 17. Holdout run
+- [ ] 18. Finish
