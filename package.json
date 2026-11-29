@@ -17,7 +17,8 @@
     "verify": "npm run lint && npm run typecheck && npm test && npm run build",
     "score": "tsx scripts/score.ts",
     "workbook": "tsx scripts/workbook.ts",
-    "extract": "tsx scripts/extract.ts"
+    "extract": "tsx scripts/extract.ts",
+    "excel": "tsx scripts/excel.ts"
   },
   "dependencies": {
     "hyperformula": "^3.5.0",

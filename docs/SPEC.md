@@ -178,7 +178,7 @@ The builder never opens the holdout. Only the scripts behind `npm run score` and
 | Workbook reading and writing | ExcelJS (MIT), build time only |
 | Validation | Zod |
 | Tests | Vitest, Playwright with axe |
-| Excel answers | PowerShell COM, owner's Windows PC only |
+| Excel answers | By hand in desktop Excel with data tables ([steps](EXCEL.md)). No automation |
 | AI | Claude Code CLI on the existing plan |
 | CI | Existing workflow, Node 24 |
 
@@ -192,7 +192,7 @@ npm run verify         # lint, typecheck, unit tests, build
 npm run score          # section 7; add "-- --final" to require every part
 npm run e2e            # Playwright on the built site, port 4209, local only
 npm run workbook       # generate the dev workbook, cases and answer key
-npm run excel          # dev Excel answers, Windows only
+npm run excel          # prepare and read back hand-made Excel answers; never runs Excel
 npm run extract        # step 1, dev workbook
 npm run explain        # steps 2 and 3, dev workbook, uses Claude Code
 npm run holdout        # pipeline on the holdout, once
